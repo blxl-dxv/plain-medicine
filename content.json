@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "type-2-diabetes",
+      "title": "Type 2 diabetes",
+      "strand": "Common diseases",
+      "checked": true,
+      "recallPrompts": ["What goes wrong?", "What does insulin do?", "What can it lead to?"],
+      "ideas": [
+        {
+          "title": "Insulin lets glucose in",
+          "text": "Your cells use glucose, a sugar, for energy. Insulin is a hormone made in the pancreas. It helps glucose move from your blood into your cells.",
+          "src": ["nhs-what", "mp-ency", "openstax"],
+          "diagram": {
+            "type": "gate",
+            "controls": ["insulin"],
+            "start": { "insulin": false, "responds": true },
+            "captions": {
+              "open": "Insulin is here. Glucose moves into the cell.",
+              "noInsulin": "No insulin. Glucose builds up in the blood."
+            }
+          },
+          "question": {
+            "q": "If insulin can't do its job, where does the glucose build up?",
+            "options": ["In the blood", "Inside the cells", "In the pancreas"],
+            "answer": 0,
+            "why": "Glucose can't easily get into cells, so it stays in the blood."
+          }
+        },
+        {
+          "title": "Cells stop responding",
+          "text": "In type 2 diabetes, muscle, liver and fat cells respond poorly to insulin. This is called insulin resistance. Less glucose gets in.",
+          "src": ["nhs-what", "mp-ency", "mp-topic"],
+          "diagram": {
+            "type": "gate",
+            "controls": ["responds"],
+            "start": { "insulin": true, "responds": true },
+            "captions": {
+              "open": "The cell responds. Glucose moves in.",
+              "resistant": "Insulin is here, but the cell doesn't respond properly."
+            }
+          },
+          "question": {
+            "q": "What does insulin resistance mean?",
+            "options": ["Insulin is there, but cells respond poorly", "The body destroys all its insulin", "Glucose can't enter the blood"],
+            "answer": 0,
+            "why": "The insulin is present. The problem is how well the cells respond to it."
+          }
+        },
+        {
+          "title": "The pancreas can't keep up",
+          "text": "At first, the pancreas makes extra insulin to cope. Over time, it can't make enough, so blood glucose rises.",
+          "src": ["mp-topic", "openstax"],
+          "diagram": {
+            "type": "stages",
+            "bars": ["Insulin made", "Blood glucose"],
+            "stages": [
+              { "label": "Healthy", "values": [40, 30], "caption": "Insulin and glucose are in balance." },
+              { "label": "Coping", "values": [85, 30], "caption": "Extra insulin makes up for the resistance." },
+              { "label": "Falling behind", "values": [60, 85], "caption": "Not enough insulin, so glucose rises." }
+            ]
+          },
+          "question": {
+            "q": "Early on, how does the body cope with insulin resistance?",
+            "options": ["It makes more insulin", "It makes less insulin", "It stops using glucose"],
+            "answer": 0,
+            "why": "Extra insulin makes up for the weak response, until the pancreas can't keep up."
+          }
+        },
+        {
+          "title": "Why it matters",
+          "text": "Over time, high glucose can damage blood vessels and nerves. Not everyone gets symptoms, so a blood test may be the first clue.",
+          "src": ["openstax", "nhs-symptoms", "nhs-comp", "nhs-eyes", "nhs-hba1c"],
+          "diagram": {
+            "type": "body",
+            "points": [
+              { "organ": "eyes", "label": "Eyes", "caption": "Damaged vessels can lead to sight loss." },
+              { "organ": "heart", "label": "Heart", "caption": "Higher risk of heart disease and stroke." },
+              { "organ": "kidneys", "label": "Kidneys", "caption": "Damaged tiny vessels can lead to kidney failure." },
+              { "organ": "feet", "label": "Feet", "caption": "Nerve damage can cause numbness." }
+            ]
+          },
+          "question": {
+            "q": "An HbA1c blood test shows your average blood glucose over roughly how long?",
+            "options": ["The last 2 to 3 months", "The last 2 to 3 hours", "The last 2 to 3 years"],
+            "answer": 0,
+            "why": "It shows a longer-term average. 48 mmol/mol (6.5%) or above may mean diabetes."
+          }
+        }
+      ],
+      "terms": [
+        {
+          "word": "hyperglycaemia",
+          "parts": [
+            { "part": "hyper", "means": "above, too much" },
+            { "part": "glyc", "means": "sugar, glucose" },
+            { "part": "aemia", "means": "blood condition" }
+          ],
+          "meaning": "High blood glucose",
+          "newWord": {
+            "word": "hyperlipidaemia",
+            "hint": "lipid = fat",
+            "options": ["Too much fat in the blood", "Too little fat in the blood", "Fat in the urine"],
+            "answer": 0,
+            "why": "hyper (too much) + lipid (fat) + aemia (blood condition). It is a medical term for high cholesterol, a type of fat."
+          },
+          "src": ["mp-hyper", "mp-parts", "mp-chol"]
+        },
+        {
+          "word": "glycosuria",
+          "parts": [
+            { "part": "glycos", "means": "sugar, glucose" },
+            { "part": "uria", "means": "in the urine" }
+          ],
+          "meaning": "Glucose in the urine",
+          "newWord": {
+            "word": "haematuria",
+            "hint": "haemat = blood",
+            "options": ["Blood in the urine", "Sugar in the blood", "Not making urine"],
+            "answer": 0,
+            "why": "haemat (blood) + uria (in the urine)."
+          },
+          "src": ["mp-urine", "mp-parts", "mp-blood-urine"]
+        },
+        {
+          "word": "neuropathy",
+          "parts": [
+            { "part": "neuro", "means": "nerve" },
+            { "part": "pathy", "means": "disease" }
+          ],
+          "meaning": "Nerve damage or disease",
+          "newWord": {
+            "word": "nephropathy",
+            "hint": "nephro = kidney",
+            "options": ["Kidney disease", "Nerve pain", "A kidney transplant"],
+            "answer": 0,
+            "why": "nephro (kidney) + pathy (disease)."
+          },
+          "src": ["mp-nerve", "mp-parts", "mp-nephro"]
+        }
+      ],
+      "checklist": [
+        { "cue": "What it is", "point": "Blood glucose (sugar) is too high." },
+        { "cue": "What it is", "point": "Insulin normally helps glucose move from blood into cells." },
+        { "cue": "Why it happens", "point": "Cells respond poorly to insulin." },
+        { "cue": "Why it happens", "point": "Over time, the pancreas can't make enough insulin to keep up." },
+        { "cue": "Why it matters", "point": "High glucose can damage blood vessels and nerves, affecting the eyes, kidneys, heart and feet." },
+        { "cue": "Why it matters", "point": "Some people have no symptoms. A blood test can find it." }
+      ],
+      "modelAnswer": "Type 2 diabetes means there is too much sugar in your blood. Your body uses that sugar for energy. Insulin works like a key: it helps sugar get out of the blood and into your cells.\n\nIn type 2 diabetes, the locks get stiff, so the key doesn't work well. At first the body makes extra keys. Over time it can't make enough, so sugar stays in the blood.\n\nThat matters because high sugar can damage blood vessels and nerves. It can affect your eyes, kidneys, heart and feet. Some people have no symptoms, so they may not know they have it, but a blood test can pick it up. Losing weight if you're overweight, eating well, moving more and medicines can all help bring it down.",
+      "modelSrc": ["nhs-what", "mp-topic", "nhs-treat", "nhs-symptoms", "openstax"],
+      "sources": [
+        { "id": "nhs-what", "title": "NHS: What is type 2 diabetes?", "url": "https://www.nhs.uk/conditions/type-2-diabetes/what-is-type-2-diabetes/" },
+        { "id": "nhs-symptoms", "title": "NHS: Symptoms and diagnosis", "url": "https://www.nhs.uk/conditions/type-2-diabetes/symptoms/" },
+        { "id": "nhs-comp", "title": "NHS: Complications", "url": "https://www.nhs.uk/conditions/type-2-diabetes/complications/" },
+        { "id": "nhs-treat", "title": "NHS: Treatment", "url": "https://www.nhs.uk/conditions/type-2-diabetes/treatment/" },
+        { "id": "nhs-hba1c", "title": "NHS: HbA1c test", "url": "https://www.nhs.uk/tests-and-treatments/haemoglobin-a1c-hba1c-test/" },
+        { "id": "nhs-eyes", "title": "NHS: Diabetic retinopathy", "url": "https://www.nhs.uk/conditions/diabetic-retinopathy/" },
+        { "id": "mp-topic", "title": "MedlinePlus: Diabetes type 2", "url": "https://medlineplus.gov/diabetestype2.html" },
+        { "id": "mp-ency", "title": "MedlinePlus Encyclopedia: Type 2 diabetes", "url": "https://medlineplus.gov/ency/article/000313.htm" },
+        { "id": "mp-hyper", "title": "MedlinePlus: Hyperglycemia", "url": "https://medlineplus.gov/hyperglycemia.html" },
+        { "id": "mp-urine", "title": "MedlinePlus: Glucose urine test", "url": "https://medlineplus.gov/ency/article/003581.htm" },
+        { "id": "mp-nerve", "title": "MedlinePlus: Diabetes and nerve problems", "url": "https://medlineplus.gov/diabeticnerveproblems.html" },
+        { "id": "mp-parts", "title": "MedlinePlus: Medical word parts", "url": "https://medlineplus.gov/appendixa.html" },
+        { "id": "mp-chol", "title": "MedlinePlus: High blood cholesterol levels", "url": "https://medlineplus.gov/ency/article/000403.htm" },
+        { "id": "mp-blood-urine", "title": "MedlinePlus: Bloody urine", "url": "https://medlineplus.gov/ency/article/003138.htm" },
+        { "id": "mp-nephro", "title": "MedlinePlus: IgA nephropathy", "url": "https://medlineplus.gov/ency/article/000466.htm" },
+        { "id": "openstax", "title": "OpenStax Anatomy and Physiology 2e, 17.9", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas" }
+      ]
+    }
+  ]
+}
